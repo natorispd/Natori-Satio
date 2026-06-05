@@ -31,14 +31,6 @@ const App: React.FC = () => {
     setState(prev => ({ ...prev, customExpression: val }));
   };
 
-  const handleScaleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setState(prev => ({ ...prev, scale: parseInt(e.target.value) }));
-  };
-
-  const handleMouthOpenChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setState(prev => ({ ...prev, mouthOpen: parseInt(e.target.value) }));
-  };
-
   const handleGenerate = async () => {
     if (!state.sourceImage) {
       setState(prev => ({ ...prev, error: '画像をアップロードしてください' }));
@@ -153,33 +145,53 @@ const App: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <div className="flex justify-between items-end">
-                  <label className="text-sm font-bold text-gray-700">生成解像度</label>
-                  <span className="text-sm font-bold text-indigo-600">{state.scale}%</span>
+                <label className="text-sm font-bold text-gray-700">生成解像度</label>
+                <div className="flex items-center justify-between gap-2">
+                  <button
+                    onClick={() => setState(prev => ({ ...prev, scale: Math.max(MIN_SCALE, prev.scale - 10) }))}
+                    className="w-12 h-12 flex items-center justify-center bg-indigo-100 hover:bg-indigo-200 active:bg-indigo-300 text-indigo-700 rounded-xl transition-colors select-none"
+                    aria-label="減少"
+                  >
+                    <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M15 6l-6 6 6 6" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+                    </svg>
+                  </button>
+                  <span className="flex-1 text-center text-lg font-extrabold text-indigo-600 tabular-nums">{state.scale}%</span>
+                  <button
+                    onClick={() => setState(prev => ({ ...prev, scale: Math.min(MAX_SCALE, prev.scale + 10) }))}
+                    className="w-12 h-12 flex items-center justify-center bg-indigo-100 hover:bg-indigo-200 active:bg-indigo-300 text-indigo-700 rounded-xl transition-colors select-none"
+                    aria-label="増加"
+                  >
+                    <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+                    </svg>
+                  </button>
                 </div>
-                <input
-                  type="range"
-                  min={MIN_SCALE}
-                  max={MAX_SCALE}
-                  value={state.scale}
-                  onChange={handleScaleChange}
-                  className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
-                />
               </div>
 
               <div className="space-y-2">
-                <div className="flex justify-between items-end">
-                  <label className="text-sm font-bold text-gray-700">口の開け具合</label>
-                  <span className="text-sm font-bold text-indigo-600">{state.mouthOpen}%</span>
+                <label className="text-sm font-bold text-gray-700">口の開け具合</label>
+                <div className="flex items-center justify-between gap-2">
+                  <button
+                    onClick={() => setState(prev => ({ ...prev, mouthOpen: Math.max(0, prev.mouthOpen - 10) }))}
+                    className="w-12 h-12 flex items-center justify-center bg-emerald-100 hover:bg-emerald-200 active:bg-emerald-300 text-emerald-700 rounded-xl transition-colors select-none"
+                    aria-label="減少"
+                  >
+                    <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M15 6l-6 6 6 6" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+                    </svg>
+                  </button>
+                  <span className="flex-1 text-center text-lg font-extrabold text-emerald-600 tabular-nums">{state.mouthOpen}%</span>
+                  <button
+                    onClick={() => setState(prev => ({ ...prev, mouthOpen: Math.min(100, prev.mouthOpen + 10) }))}
+                    className="w-12 h-12 flex items-center justify-center bg-emerald-100 hover:bg-emerald-200 active:bg-emerald-300 text-emerald-700 rounded-xl transition-colors select-none"
+                    aria-label="増加"
+                  >
+                    <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+                    </svg>
+                  </button>
                 </div>
-                <input
-                  type="range"
-                  min="0"
-                  max="100"
-                  value={state.mouthOpen}
-                  onChange={handleMouthOpenChange}
-                  className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-emerald-500"
-                />
               </div>
             </div>
 
